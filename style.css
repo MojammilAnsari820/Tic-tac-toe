@@ -1,0 +1,120 @@
+:root {
+    --primary-blue: #2196F3;
+    --success-green: #00e676;
+    --o-color: #f44336;
+    --x-color: #2196F3;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4, #a1c4fd);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    overflow: hidden;
+    padding: 10px;
+}
+
+.container {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 20px;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 380px;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(0,0,0,.2);
+    backdrop-filter: blur(10px);
+}
+
+h1 { margin: 0 0 10px 0; color: #333; font-size: 22px; }
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.cell {
+    aspect-ratio: 1/1;
+    font-size: 2.5rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f5f5f5;
+    cursor: pointer;
+    border-radius: 12px;
+    transition: all 0.2s ease;
+    user-select: none;
+}
+
+@media (min-width: 400px) {
+    .cell { font-size: 3.5rem; }
+    h1 { font-size: 28px; }
+    .container { padding: 30px; max-width: 420px; }
+}
+
+.cell:hover { background: #fff176; transform: scale(1.02); }
+.cell.taken { cursor: not-allowed; }
+.cell[data-player="X"] { color: var(--x-color); }
+.cell[data-player="O"] { color: var(--o-color); }
+
+.win {
+    background: var(--success-green) !important;
+    color: white !important;
+    animation: glow .5s infinite alternate;
+}
+
+@keyframes glow {
+    from { box-shadow: 0 0 5px var(--success-green); }
+    to { box-shadow: 0 0 15px var(--success-green); }
+}
+
+#status {
+    font-size: 18px;
+    font-weight: bold;
+    height: 25px;
+    margin-bottom: 5px;
+    color: #4CAF50;
+}
+
+button {
+    padding: 10px 24px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--primary-blue), #00c6ff);
+    color: white;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.creator {
+    margin-top: 20px;
+    font-size: 11px;
+    line-height: 1.4;
+    color: #555;
+    border-top: 1px solid #eee;
+    padding-top: 10px;
+}
+
+.creator b { color: #673ab7; font-size: 13px; display: block; margin-bottom: 3px; }
+
+.confetti {
+    position: fixed;
+    width: 8px; height: 8px;
+    z-index: 999;
+    pointer-events: none;
+    animation: fall 2s linear forwards;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
